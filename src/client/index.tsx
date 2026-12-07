@@ -11,8 +11,14 @@ export interface ClientContext {
   platform: RuntimePlatform;
 }
 
-function MemoryPanel({ i18n, memories }: { i18n: ReturnType<typeof createI18n>; memories: MemoryItem[] }) {
+type Region = 'cortex' | 'hippocampus' | 'amygdala' | 'procedural'
+
+function MemoryPanel({ i18n, memories, skills, risks, excerpts }: {
+  i18n: ReturnType<typeof createI18n>; memories: MemoryItem[];
+  skills: string[]; risks: string[]; excerpts: string[];
+}) {
   const [q, setQ] = useState('');
+  const [region, setRegion] = useState<Region>('cortex');
   const { t } = i18n;
   const shown = useMemo(
     () => memories.filter(m => m.status === 'committed' && (!q || m.content.includes(q))),
@@ -28,7 +34,19 @@ function MemoryPanel({ i18n, memories }: { i18n: ReturnType<typeof createI18n>; 
         onChange={e => setQ(e.target.value)}
         style={{ width: '100%', padding: 6, marginBottom: 12 }}
       />
-      {(['P0', 'P1', 'P2', 'P3'] as const).map(lv => {
+      <div style={{ display: 'flex', gap: 6, marginBottom: 10, flexWrap: 'wrap' }}>
+        {([['cortex', '皮层'], ['hippocampus', '海马体'], ['amygdala', '杏仁核'], ['procedural', '程序性']] as const).map(([k, label]) => (
+          <button key={k} onClick={() => setRegion(k as Region)}
+            style={{ padding: '4px 10px', borderRadius: 8, border: '1px solid #ccc',
+              background: region === k ? '#2f6df6' : 'transparent', color: region === k ? '#fff' : 'inherit', cursor: 'pointer' }}>
+            {label}
+          </button>
+        ))}
+      </div>
+      {region === 'hippocampus' && (<ul style={{ margin: 0, paddingLeft: 18 }}>{excerpts.length ? excerpts.map((t, i) => <li key={i}>{t}</li>) : <li>暂无</li>}</ul>)}
+      {region === 'amygdala' && (<ul style={{ margin: 0, paddingLeft: 18 }}>{risks.length ? risks.map((t, i) => <li key={i}>{t}</li>) : <li>暂无</li>}</ul>)}
+      {region === 'procedural' && (<ul style={{ margin: 0, paddingLeft: 18 }}>{skills.length ? skills.map((t, i) => <li key={i}>{t}</li>) : <li>暂无</li>}</ul>)}
+      {region === 'cortex' && (['P0', 'P1', 'P2', 'P3'] as const).map(lv => {
         const items = shown.filter(m => m.importance === lv);
         if (!items.length) return null;
         return (
@@ -40,7 +58,7 @@ function MemoryPanel({ i18n, memories }: { i18n: ReturnType<typeof createI18n>; 
           </section>
         );
       })}
-      {shown.length === 0 && <p style={{ color: '#888' }}>{t('neocortex.empty')}</p>}
+      {region === 'cortex' && shown.length === 0 && <p style={{ color: '#888' }}>{t('neocortex.empty')}</p>}
     </div>
   );
 }
@@ -49,6 +67,15 @@ export function mountClient(slotCtx: ClientContext): void {
   const saved = slotCtx.store.get<Locale>('i18n:locale') ?? DEFAULT_LOCALE;
   const i18n = createI18n(saved, async l => { await slotCtx.store.set('i18n:locale', l); });
   slotCtx.slots.inject('sidebar.footer', (el: HTMLElement) => {
-    createRoot(el).render(<MemoryPanel i18n={i18n} memories={slotCtx.store.list<MemoryItem>('memory:')} />);
+    const memories = slotCtx.store.list<MemoryItem>('memory:');
+    createRoot(el).render(
+      <MemoryPanel
+        i18n={i18n}
+        memories={memories}
+        skills={slotCtx.store.list<{ name?: string }>('skill:').map(s => String(s.name || '')).filter(Boolean)}
+        risks={memories.filter(m => m.importance === 'P0').map(m => m.content)}
+        excerpts={[]}
+      />,
+    );
   });
 }
