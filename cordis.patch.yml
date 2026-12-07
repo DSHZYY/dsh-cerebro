@@ -1,0 +1,3 @@
+- insert:
+    - id: dsh-cerebro
+      plugin: dsh-cerebro

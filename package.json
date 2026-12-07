@@ -1,0 +1,85 @@
+{
+  "name": "dsh-cerebro",
+  "version": "0.7.2",
+  "description": "仿人脑记忆插件 for DSH：海马体只读索引、皮层分级记忆、程序性 Skills、睡眠巩固交接文档、模型可调时钟。",
+  "keywords": [
+    "dsh-plugin",
+    "memory",
+    "hippocampus",
+    "brain-inspired",
+    "consolidation",
+    "deepseek"
+  ],
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./client": {
+      "types": "./dist/client/index.d.ts",
+      "import": "./dist/client/index.js"
+    }
+  },
+  "dsh": {
+    "client": "./dist/client/index.js",
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "dshGo": {
+    "v": 1,
+    "title": {
+      "zh": "记忆中枢",
+      "en": "Cerebro"
+    },
+    "icon": "brain",
+    "contributes": {
+      "panels": [
+        {
+          "id": "cerebro-memory",
+          "title": {
+            "zh": "记忆",
+            "en": "Memory"
+          },
+          "icon": "brain",
+          "placement": [
+            "features"
+          ]
+        }
+      ]
+    }
+  },
+  "files": [
+    "dist",
+    "dsh-package.json",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "node --test dist/**/*.test.js",
+    "prepublishOnly": "npm run build && npm test"
+  },
+  "peerDependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "@types/react": "^18.3.32",
+    "@types/react-dom": "^18.3.7",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "typescript": "5.5.3",
+    "zod": "3.23.8"
+  },
+  "engines": {
+    "node": ">=22.18.0"
+  }
+}

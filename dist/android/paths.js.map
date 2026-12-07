@@ -1,0 +1,1 @@
+{"version":3,"file":"paths.js","sourceRoot":"","sources":["../../src/android/paths.ts"],"names":[],"mappings":"AAEA,MAAM,UAAU,mBAAmB,CAAC,QAAyD;IAC3F,OAAO;QACL,UAAU,EAAE,QAAQ,CAAC,QAAQ;QAC7B,OAAO,EAAE,GAAG,QAAQ,CAAC,QAAQ,eAAe;QAC5C,SAAS,EAAE,GAAG,QAAQ,CAAC,gBAAgB,IAAI,QAAQ,CAAC,QAAQ,uBAAuB;QACnF,aAAa,EAAE,KAAK;KACrB,CAAC;AACJ,CAAC"}

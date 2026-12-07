@@ -1,0 +1,11 @@
+{
+  "name": "dsh-cerebro",
+  "version": "0.7.2",
+  "description": "仿人脑记忆插件：海马体、皮层、程序性记忆、交接文档、时钟与系统通知。",
+  "type": "module",
+  "main": "./dist/index.js",
+  "dsh": { "bundle": { "patch": "./cordis.patch.yml" }, "client": { "platform": "web", "immediately": true } },
+  "dshGo": { "v": 1, "title": { "zh": "记忆中枢", "en": "Cerebro" }, "icon": "brain" },
+  "license": "MIT",
+  "engines": { "node": ">=22.18.0" }
+}
