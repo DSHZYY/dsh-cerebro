@@ -1,0 +1,23 @@
+{
+  "name": "local-toolguard",
+  "version": "0.1.0",
+  "private": false,
+  "type": "module",
+  "main": "lib/index.js",
+  "dsh": { "bundle": { "patch": "./cordis.patch.yml" } },
+  "engines": { "dsh": ">=0.2.1-rc.2 <0.3.0-0" },
+  "dshGo": {
+    "v": 1,
+    "title": { "zh": "工具纪律", "en": "Tool guard" },
+    "icon": "wrench",
+    "contributes": {
+      "composer.actions": [
+        { "id": "tool-first", "label": { "zh": "工具优先", "en": "Tool first" }, "icon": "wrench",
+          "effect": { "type": "insert", "text": "先调工具，再用文字总结。不要只说你要做什么。" } }
+      ],
+      "panels": [
+        { "id": "guard", "title": { "zh": "工具纪律", "en": "Tool guard" }, "icon": "wrench", "placement": ["session.tab", "features"] }
+      ]
+    }
+  }
+}
